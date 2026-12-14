@@ -1,0 +1,11 @@
+services:
+  puntaeclicca:
+    build: .
+    image: ${IMAGE:-puntaeclicca:latest}
+    container_name: puntaeclicca
+    restart: unless-stopped
+    ports:
+      - "${PORT:-7300}:8080"
+    env_file: .env
+    volumes:
+      - ./data:/data

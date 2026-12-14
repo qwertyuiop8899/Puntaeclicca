@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it" data-engine="__ENGINE_V__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>punta&amp;clicca</title>
+<link rel="icon" href="/icon.svg?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=5">
+<link rel="stylesheet" href="/assets/app.css?v=__V__">
+<link rel="preload" href="/engine/scummvm.wasm?v=__ENGINE_V__" as="fetch" type="application/wasm" crossorigin>
+<link rel="preload" href="/engine/scummvm.js?v=__ENGINE_V__" as="script">
+</head>
+<body class="play">
+<canvas id="canvas" tabindex="-1"></canvas>
+<div id="pxload" hidden aria-live="polite">
+  <div class="pxcard">
+    <svg class="pxico" viewBox="0 0 16 16" width="48" height="48" shape-rendering="crispEdges" aria-hidden="true">
+      <rect x="2" y="1" width="11" height="14" fill="#2a3142"/>
+      <rect x="1" y="2" width="1" height="12" fill="#ffb547"/>
+      <rect x="13" y="2" width="1" height="12" fill="#ffb547"/>
+      <rect x="2" y="1" width="10" height="1" fill="#ffb547"/>
+      <rect x="12" y="2" width="1" height="1" fill="#ffb547"/>
+      <rect x="2" y="14" width="11" height="1" fill="#ffb547"/>
+      <rect x="4" y="2" width="6" height="5" fill="#f5f0e6"/>
+      <rect x="8" y="3" width="1" height="3" fill="#2a3142"/>
+      <rect x="4" y="9" width="8" height="5" fill="#ffb547"/>
+      <rect x="5" y="10" width="6" height="3" fill="#151922"/>
+    </svg>
+    <div class="pxttl">CARICAMENTO</div>
+    <div class="pxbar"><i id="pxbar"></i></div>
+    <div class="pxsub" id="pxfile">Avvio del motore…</div>
+  </div>
+</div>
+<div id="pxmini" hidden aria-hidden="true" title="Caricamento dati…"><svg class="pxspin" viewBox="0 0 12 12" width="24" height="24" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="2" fill="#ffb547"/><rect x="8" y="2" width="2" height="2" fill="#ffb547" opacity=".85"/><rect x="9" y="4" width="2" height="4" fill="#ffb547" opacity=".7"/><rect x="8" y="8" width="2" height="2" fill="#ffb547" opacity=".55"/><rect x="4" y="9" width="4" height="2" fill="#ffb547" opacity=".4"/><rect x="2" y="8" width="2" height="2" fill="#ffb547" opacity=".28"/><rect x="1" y="4" width="2" height="4" fill="#ffb547" opacity=".18"/><rect x="2" y="2" width="2" height="2" fill="#ffb547" opacity=".92"/></svg><span id="pxminitxt" hidden></span></div>
+<div id="splash">
+  <div class="inner">
+    <h1 id="title">&nbsp;</h1>
+    <div class="sub" id="sub">&nbsp;</div>
+    <button class="btn" id="play" type="button">▶&nbsp; Gioca</button>
+    <div id="status">Preparazione…</div>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="keys" id="keys"></div>
+  </div>
+</div>
+<button id="fab" type="button" aria-label="Menu" hidden>☰</button><button id="pauseB" type="button" aria-label="Pausa" title="Pausa (spazio)" hidden>⏸</button><button id="skip" type="button" aria-label="Salta scena" title="Salta scena (Esc)" hidden>⏭</button>
+<div id="menu" hidden>
+  <div class="panel">
+    <h3><span id="mtitle">Menu</span><small id="msync"></small></h3>
+    <div class="grid2">
+      <button class="btn" data-a="resume" type="button">▶ Riprendi</button>
+      <button class="btn ghost" data-a="gmm" type="button">💾 Salva / Carica</button>
+      <button class="btn ghost" data-a="esc" type="button">⏭ Salta scena</button>
+      <button class="btn ghost" data-a="pause" type="button">⏸ Pausa</button>
+      <button class="btn ghost" data-a="rclick" type="button">🖱 Clic destro</button>
+      <button class="btn ghost" data-a="kbd" type="button">⌨ Tastiera</button>
+      <button class="btn ghost" data-a="arrows" type="button" id="arrowsBtn">✥ Frecce: cursore</button>
+      <button class="btn ghost" data-a="full" type="button">⛶ Schermo intero</button>
+      <a class="btn ghost" id="guideBtn" target="_blank" rel="noopener" href="#">📖 Guida / Soluzione</a>
+      <button class="btn ghost touchonly" data-a="touch" type="button" id="touchBtn">👆 Touch: diretto</button>
+      <button class="btn ghost touchonly" data-a="joy" type="button" id="joyBtn">🕹 Joystick: no</button>
+      <button class="btn ghost wide" data-a="exit" type="button">🏠 Salva ed esci</button>
+      <button class="btn ghost wide danger" data-a="quit" type="button">✖ Esci senza salvare</button>
+    </div>
+    <div class="help" id="help"></div>
+  </div>
+</div>
+<div id="toast"></div>
+<input id="kbd" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-hidden="true">
+<script src="/assets/nav.js?v=__V__"></script>
+<script src="/assets/play.js?v=__V__"></script>
+</body>
+</html>

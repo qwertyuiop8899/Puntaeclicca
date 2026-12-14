@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e13">
+<title>Gestione giochi · punta&amp;clicca</title>
+<link rel="icon" href="/icon.svg?v=2">
+<link rel="stylesheet" href="/assets/app.css?v=__V__">
+</head>
+<body class="adm">
+<header class="top">
+  <a class="logo" href="/">punta<b>&amp;</b>clicca</a>
+  <div class="acct"><a class="btn ghost small" href="/">← Torna ai giochi</a></div>
+</header>
+<main>
+  <section class="abox">
+    <h2>Aggiungi un gioco</h2>
+    <p class="mut">Carica l'archivio così com'è (.zip, .7z, .rar, immagini disco .img/.iso, anche annidati) oppure i file sciolti o un'intera cartella. ScummVM riconosce il gioco da solo.</p>
+    <form id="addForm" autocomplete="off">
+      <div class="drop" id="drop">
+        <b>Trascina qui file o cartelle</b>
+        <span>oppure <label class="lnk">scegli file<input type="file" id="pickFiles" multiple hidden></label> · <label class="lnk">scegli cartella<input type="file" id="pickDir" webkitdirectory hidden></label></span>
+      </div>
+      <div id="picked" class="picked"></div>
+      <div class="cols">
+        <label>Titolo<input class="field" id="title" required maxlength="120" placeholder="Monkey Island 2: LeChuck's Revenge"></label>
+        <label>ID (nome cartella)<input class="field" id="gid" required pattern="[a-z0-9][a-z0-9._\-]{0,63}" placeholder="monkey2"></label>
+        <label>Sottotitolo<input class="field" id="subtitle" maxlength="120" placeholder="VGA · Italiano"></label>
+        <label>Anno<input class="field" id="year" type="number" min="1970" max="2100" placeholder="1991"></label>
+        <label>Sviluppatore<input class="field" id="developer" maxlength="120" placeholder="LucasArts"></label>
+        <label>Categoria<input class="field" id="category" maxlength="40" list="catList" placeholder="es. LucasArts, Monkey Island"></label>
+        <label>Lingua del gioco<select class="field" id="language"><option value="">Automatica</option><option value="it">Italiano</option><option value="en">Inglese</option><option value="es">Spagnolo</option><option value="fr">Francese</option><option value="de">Tedesco</option><option value="pt">Portoghese</option><option value="br">Portoghese (BR)</option><option value="nl">Olandese</option><option value="se">Svedese</option><option value="pl">Polacco</option><option value="ru">Russo</option><option value="jp">Giapponese</option></select></label>
+        <label>Copertina (facoltativa)<input class="field" id="cover" type="file" accept="image/*"></label>
+      </div>
+      <label class="check"><input type="checkbox" id="replace"> Sostituisci se esiste già un gioco con questo ID (i salvataggi restano)</label>
+      <button class="btn" id="go" type="submit">⬆ Carica e installa</button>
+      <div class="prog" id="prog" hidden><i><b id="pbar"></b></i><span id="ptext"></span></div>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+  <section class="abox">
+    <h2>Categorie</h2>
+    <p class="mut">Sono le righe della libreria, uguali per tutti. Un gioco può stare in più categorie; quelli senza categoria finiscono in «Altri giochi».</p>
+    <form id="newCat" class="newcat" autocomplete="off"><input class="field" id="catName" maxlength="40" placeholder="Nome, es. Monkey Island"><button class="btn small" type="submit">＋ Nuova categoria</button></form>
+    <div id="cats"></div>
+  </section>
+  <section>
+    <h2>Giochi installati <small class="mut" id="count"></small></h2>
+    <div id="list" class="alist"></div>
+  </section>
+</main>
+<div class="modal" id="editDlg" hidden>
+  <form class="panel" id="editForm">
+    <h3>Modifica <small id="editId"></small></h3>
+    <label>Titolo<input class="field" id="eTitle" maxlength="120"></label>
+    <label>Sottotitolo<input class="field" id="eSubtitle" maxlength="120"></label>
+    <div class="cols">
+      <label>Anno<input class="field" id="eYear" type="number" min="1970" max="2100"></label>
+      <label>Sviluppatore<input class="field" id="eDeveloper" maxlength="120"></label>
+      <label>Lingua del gioco<select class="field" id="eLanguage"><option value="">Automatica</option><option value="it">Italiano</option><option value="en">Inglese</option><option value="es">Spagnolo</option><option value="fr">Francese</option><option value="de">Tedesco</option><option value="pt">Portoghese</option><option value="br">Portoghese (BR)</option><option value="nl">Olandese</option><option value="se">Svedese</option><option value="pl">Polacco</option><option value="ru">Russo</option><option value="jp">Giapponese</option></select></label>
+    </div>
+    <label>Nuova copertina<input class="field" id="eCover" type="file" accept="image/*"></label>
+    <div class="err" id="eErr" role="alert"></div>
+    <div class="row">
+      <button class="btn ghost" data-close type="button">Annulla</button>
+      <button class="btn" type="submit">Salva</button>
+    </div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+<script src="/assets/admin.js?v=__V__"></script>
+<datalist id="catList"></datalist>
+</body>
+</html>

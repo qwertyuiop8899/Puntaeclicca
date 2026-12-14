@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c0e13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>punta&amp;clicca</title>
+<link rel="icon" href="/icon.svg?v=2">
+<link rel="manifest" href="/manifest.webmanifest?v=5">
+<link rel="stylesheet" href="/assets/app.css?v=__V__">
+<link rel="prefetch" href="/engine/scummvm.wasm?v=__ENGINE_V__" as="fetch" crossorigin>
+<link rel="prefetch" href="/engine/scummvm.js?v=__ENGINE_V__" as="script">
+</head>
+<body>
+<header class="top">
+  <div class="logo">punta<b>&amp;</b>clicca</div>
+  <div class="acct">
+    <button class="btn ghost small" id="bgmBtn" type="button" title="Musica" hidden>🔊</button>
+    <button class="btn ghost small quota" id="quota" type="button" title="I tuoi salvataggi"><span id="qtext">☁ …</span><i><b id="qbar"></b></i></button>
+    <a class="btn ghost small" id="adminBtn" href="/admin" hidden title="Gestione giochi">⚙ Giochi</a>
+    <button class="btn ghost small" id="me" type="button" title="Account">👤 <span id="uname"></span></button>
+  </div>
+</header>
+<main>
+  <div class="banner" id="quotaBanner" role="alert" hidden></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>
+    <h2>Nessun gioco</h2>
+    <p id="emptyAdmin" hidden>Aggiungine uno dalla <a class="lnk" href="/admin">gestione giochi</a>.</p>
+    <p id="emptyUser">Chiedi all'amministratore di aggiungere un'avventura.</p>
+  </div>
+</main>
+<div class="modal" id="savesDlg" hidden>
+  <div class="panel">
+    <h3>I tuoi salvataggi <small id="savesUse"></small></h3>
+    <div class="qline"><i><b id="savesBar"></b></i></div>
+    <div id="savesList"></div>
+    <div class="sio">
+      <a class="btn ghost small" id="exportAll" href="/api/saves?zip=1" download>⬇ Esporta tutti (.zip)</a>
+      <span class="sioimp"><select class="field" id="impGame"></select>
+      <label class="btn ghost small" tabindex="0">⬆ Importa<input type="file" id="impFile" multiple hidden></label></span>
+    </div>
+    <p class="mut small">Importa file di salvataggio ScummVM o uno .zip esportato da qui. Saranno disponibili al prossimo avvio del gioco.</p>
+    <button class="btn ghost wide" data-close type="button">Chiudi</button>
+  </div>
+</div>
+<div class="modal" id="contDlg" hidden>
+  <div class="panel">
+    <h3>Continua <small id="contTitle"></small></h3>
+    <p class="mut small">Da quale salvataggio vuoi ripartire?</p>
+    <div class="cpick" id="contList"></div>
+    <button class="btn ghost wide" data-close type="button">Annulla</button>
+  </div>
+</div>
+<div class="modal" id="meDlg" hidden>
+  <form class="panel" id="pwForm">
+    <h3>Account <small id="meName"></small></h3>
+    <input class="field" id="oldPw" type="password" placeholder="Password attuale" autocomplete="current-password" required>
+    <input class="field" id="newPw" type="password" placeholder="Nuova password (min 6)" autocomplete="new-password" minlength="6" required>
+    <button class="btn wide" type="submit">Cambia password</button>
+    <div class="err" id="pwErr" role="alert"></div>
+    <div class="row">
+      <button class="btn ghost" data-close type="button">Chiudi</button>
+      <button class="btn ghost danger" id="logout" type="button">Esci</button>
+    </div>
+  </form>
+</div>
+<div id="toast" role="status"></div>
+<p class="hint">Mouse, touch, frecce del telecomando o gamepad · OK per giocare</p>
+<script src="/assets/nav.js?v=__V__"></script>
+<script src="/assets/home.js?v=__V__"></script>
+<script src="/assets/bgm.js?v=__V__"></script>
+</body>
+</html>
